@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ValueProposition from '../components/ValueProposition.astro';
+import Credentials from '../components/Credentials.astro';
+import Guarantee from '../components/Guarantee.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout>
+  <Header />
+  <main class="flex-grow">
+    <section id="hero" aria-label="Hero section">
+      <Hero />
+    </section>
+    <section id="value" aria-label="Value proposition" class="py-16 md:py-20">
+      <ValueProposition />
+    </section>
+    <section id="credentials" aria-label="Credentials and certifications" class="py-16 md:py-20">
+      <Credentials />
+    </section>
+    <section id="guarantee" aria-label="Work guarantee" class="py-16 md:py-20">
+      <Guarantee />
+    </section>
+    <section id="contact" aria-label="Contact form" class="py-16 md:py-20">
+      <ContactForm />
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

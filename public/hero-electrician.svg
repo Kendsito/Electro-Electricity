@@ -1,0 +1,61 @@
+<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="300" cy="300" r="280" fill="#FCD34D" opacity="0.2"/>
+  
+  <!-- Electrician figure -->
+  <g id="electrician">
+    <!-- Body -->
+    <rect x="240" y="280" width="120" height="180" rx="10" fill="#3B82F6"/>
+    
+    <!-- Head -->
+    <circle cx="300" cy="240" r="40" fill="#FDE68A"/>
+    
+    <!-- Hard hat -->
+    <ellipse cx="300" cy="210" rx="50" ry="20" fill="#FCD34D"/>
+    <rect x="250" y="200" width="100" height="20" rx="5" fill="#F59E0B"/>
+    
+    <!-- Arms -->
+    <rect x="180" y="300" width="60" height="20" rx="10" fill="#FDE68A" transform="rotate(-20 210 310)"/>
+    <rect x="360" y="300" width="60" height="20" rx="10" fill="#FDE68A" transform="rotate(20 390 310)"/>
+    
+    <!-- Tool in hand -->
+    <rect x="160" y="340" width="40" height="8" rx="4" fill="#6B7280" transform="rotate(-20 180 344)"/>
+    <circle cx="155" cy="345" r="12" fill="#EF4444"/>
+    
+    <!-- Legs -->
+    <rect x="250" y="460" width="40" height="100" rx="10" fill="#1E40AF"/>
+    <rect x="310" y="460" width="40" height="100" rx="10" fill="#1E40AF"/>
+    
+    <!-- Boots -->
+    <rect x="245" y="550" width="50" height="30" rx="5" fill="#374151"/>
+    <rect x="305" y="550" width="50" height="30" rx="5" fill="#374151"/>
+  </g>
+  
+  <!-- Lightning bolt icon -->
+  <g id="lightning" transform="translate(420, 180)">
+    <path d="M30 0 L10 35 L20 35 L15 60 L40 25 L28 25 L35 0 Z" fill="#FCD34D" stroke="#F59E0B" stroke-width="2"/>
+  </g>
+  
+  <!-- Tools -->
+  <g id="tools" transform="translate(100, 450)">
+    <!-- Screwdriver -->
+    <rect x="0" y="0" width="8" height="60" rx="2" fill="#6B7280"/>
+    <rect x="-2" y="55" width="12" height="20" rx="2" fill="#FCD34D"/>
+    
+    <!-- Pliers -->
+    <g transform="translate(30, 0)">
+      <rect x="0" y="20" width="6" height="40" rx="2" fill="#6B7280"/>
+      <rect x="14" y="20" width="6" height="40" rx="2" fill="#6B7280"/>
+      <circle cx="10" cy="25" r="8" fill="#9CA3AF"/>
+    </g>
+  </g>
+  
+  <!-- Electrical outlet -->
+  <g id="outlet" transform="translate(450, 400)">
+    <rect x="0" y="0" width="80" height="100" rx="5" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+    <circle cx="40" cy="35" r="8" fill="#374151"/>
+    <circle cx="40" cy="65" r="8" fill="#374151"/>
+    <rect x="35" y="25" width="10" height="8" fill="#374151"/>
+    <rect x="35" y="55" width="10" height="8" fill="#374151"/>
+  </g>
+</svg>
