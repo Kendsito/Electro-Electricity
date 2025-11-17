@@ -1,5 +1,6 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: kendsit/Electro-Electricity # Change this to your GitHub repo
   branch: main # Change this to your default branch if different
 
 media_folder: "public/images/uploads"

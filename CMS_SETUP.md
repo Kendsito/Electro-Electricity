@@ -1,6 +1,6 @@
 # Decap CMS Setup Guide
 
-This site uses Decap CMS (formerly Netlify CMS) for content management.
+This site uses Decap CMS (formerly Netlify CMS) for content management with GitHub authentication.
 
 ## Accessing the CMS
 
@@ -11,32 +11,56 @@ https://your-site.netlify.app/admin
 
 ## Setup Steps
 
-### 1. Enable Netlify Identity
+### 1. Update the Config File
+
+Edit `public/admin/config.yml` and update the backend section:
+
+```yaml
+backend:
+  name: github
+  repo: your-username/your-repo-name  # e.g., "johndoe/electrician-site"
+  branch: main  # or master, depending on your default branch
+```
+
+### 2. Create a GitHub OAuth App
+
+1. Go to GitHub Settings → Developer settings → OAuth Apps
+2. Click **New OAuth App**
+3. Fill in the details:
+   - **Application name**: Electro Electrician CMS
+   - **Homepage URL**: `https://your-site.netlify.app`
+   - **Authorization callback URL**: `https://api.netlify.com/auth/done`
+4. Click **Register application**
+5. Copy the **Client ID**
+6. Click **Generate a new client secret** and copy it
+
+### 3. Configure Netlify
 
 1. Go to your Netlify site dashboard
-2. Navigate to **Settings** → **Identity**
-3. Click **Enable Identity**
+2. Navigate to **Site settings** → **Access control** → **OAuth**
+3. Under **Authentication providers**, click **Install provider**
+4. Select **GitHub**
+5. Paste your **Client ID** and **Client Secret**
+6. Click **Install**
 
-### 2. Enable Git Gateway
+### 4. Grant Repository Access
 
-1. In the Identity settings, scroll to **Services**
-2. Click **Enable Git Gateway**
-3. This allows the CMS to commit changes to your Git repository
+Make sure the GitHub account you'll use to log in has:
+- Write access to the repository
+- Or is the repository owner
 
-### 3. Invite Users
+## Who Can Access the CMS?
 
-1. Go to **Identity** tab in your Netlify dashboard
-2. Click **Invite users**
-3. Enter email addresses for people who should have CMS access
-4. They'll receive an invitation email to set up their account
+With GitHub backend, anyone with **write access** to your GitHub repository can log in to the CMS:
+- Repository owner (you)
+- Collaborators you've added to the repo
+- Organization members with write permissions
 
-### 4. Configure Registration (Optional)
-
-By default, registration is closed. To allow open registration:
-1. Go to **Settings** → **Identity**
-2. Under **Registration preferences**, select **Open** or **Invite only**
-
-**Recommended**: Keep it as "Invite only" for security
+To add someone:
+1. Go to your GitHub repo → Settings → Collaborators
+2. Click **Add people**
+3. Enter their GitHub username
+4. They can now log in to `/admin` with their GitHub account
 
 ## Using the CMS
 
@@ -104,9 +128,10 @@ They're accessible at:
 ## Troubleshooting
 
 ### Can't log in to /admin
-- Make sure Netlify Identity is enabled
-- Check that Git Gateway is enabled
-- Verify you've been invited as a user
+- Make sure you've set up the GitHub OAuth app
+- Check that the OAuth provider is configured in Netlify
+- Verify your GitHub account has write access to the repo
+- Make sure the repo name in config.yml is correct
 
 ### Changes not appearing
 - Check that you clicked "Publish" not just "Save"
@@ -118,16 +143,27 @@ Edit `public/admin/config.yml` to add new collections or fields
 
 ## Security Notes
 
-- The `/admin` route is protected by Netlify Identity
-- Only invited users can access the CMS
-- All changes are tracked in Git history
+- The `/admin` route is protected by GitHub OAuth
+- Only users with write access to the GitHub repo can access the CMS
+- All changes are tracked in Git history with proper commit attribution
 - You can revert changes through Git if needed
+- No need to manage separate user accounts - uses existing GitHub permissions
 
 ## Local Development
 
-To test the CMS locally:
-1. Run `npx decap-server` in a separate terminal
-2. Update `backend` in `config.yml` to use `name: git-gateway` for local testing
-3. Access at `http://localhost:4321/admin`
+To test the CMS locally, you have two options:
 
-Note: You'll need to authenticate with Netlify Identity even in local development.
+### Option 1: Use GitHub Backend (Recommended)
+Just authenticate with GitHub when accessing `/admin` locally. Changes will be committed to your repo.
+
+### Option 2: Use Local Backend
+1. Install the proxy server: `npm install -g decap-server`
+2. Run `npx decap-server` in a separate terminal
+3. Temporarily update `config.yml`:
+   ```yaml
+   backend:
+     name: git-gateway
+   local_backend: true
+   ```
+4. Access at `http://localhost:4321/admin`
+5. Remember to revert the config changes before committing!
