@@ -1,13 +1,17 @@
 import { renderers } from './renderers.mjs';
 import { s as serverEntrypointModule } from './chunks/_@astrojs-ssr-adapter_CvSoi7hX.mjs';
-import { manifest } from './manifest_XpDmA05f.mjs';
+import { manifest } from './manifest_DxiWdNPL.mjs';
 import { createExports } from '@astrojs/netlify/ssr-function.js';
 
 const serverIslandMap = new Map();;
 
-const _page0 = () => import('./pages/index.astro.mjs');
+const _page0 = () => import('./pages/privacy.astro.mjs');
+const _page1 = () => import('./pages/terms.astro.mjs');
+const _page2 = () => import('./pages/index.astro.mjs');
 const pageMap = new Map([
-    ["src/pages/index.astro", _page0]
+    ["src/pages/privacy.astro", _page0],
+    ["src/pages/terms.astro", _page1],
+    ["src/pages/index.astro", _page2]
 ]);
 
 const _manifest = Object.assign(manifest, {
@@ -18,7 +22,7 @@ const _manifest = Object.assign(manifest, {
     middleware: () => import('./_noop-middleware.mjs')
 });
 const _args = {
-    "middlewareSecret": "599979bd-4714-455d-9581-8c36ad17e552"
+    "middlewareSecret": "b724e5a9-1b1f-4586-95a6-6d2fc3088ad5"
 };
 const _exports = createExports(_manifest, _args);
 const __astrojsSsrVirtualEntry = _exports.default;
