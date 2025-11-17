@@ -1,0 +1,19 @@
+{
+  "benefits": [
+    {
+      "title": "Residential Specialists",
+      "description": "We focus exclusively on residential electrical work, ensuring expertise in home electrical systems and safety standards.",
+      "icon": "🏠"
+    },
+    {
+      "title": "Fast Response Time",
+      "description": "Quick scheduling and prompt arrival for all your electrical needs, including emergency services.",
+      "icon": "⚡"
+    },
+    {
+      "title": "Quality Workmanship",
+      "description": "Every job is completed to the highest standards with attention to detail and code compliance.",
+      "icon": "✓"
+    }
+  ]
+}

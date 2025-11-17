@@ -162,7 +162,47 @@ declare module 'astro:content' {
 	};
 
 	type DataEntryMap = {
-		
+		"benefits": Record<string, {
+  id: string;
+  body?: string;
+  collection: "benefits";
+  data: any;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"credentials": Record<string, {
+  id: string;
+  body?: string;
+  collection: "credentials";
+  data: any;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"guarantee": Record<string, {
+  id: string;
+  body?: string;
+  collection: "guarantee";
+  data: any;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"hero": Record<string, {
+  id: string;
+  body?: string;
+  collection: "hero";
+  data: any;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"settings": Record<string, {
+  id: string;
+  body?: string;
+  collection: "settings";
+  data: any;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+
 	};
 
 	type AnyEntryMap = ContentEntryMap & DataEntryMap;

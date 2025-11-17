@@ -1,0 +1,78 @@
+backend:
+  name: git-gateway
+  branch: main # Change this to your default branch if different
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Business Information"
+        name: "business"
+        file: "src/content/settings/business.json"
+        fields:
+          - { label: "Business Name", name: "name", widget: "string", default: "Electro Electrician" }
+          - { label: "Tagline", name: "tagline", widget: "string", default: "Professional Residential Electrical Services" }
+          - { label: "Phone", name: "phone", widget: "string", default: "(555) 123-4567" }
+          - { label: "Email", name: "email", widget: "string", default: "info@electroelectrician.com" }
+          - { label: "License Number", name: "license", widget: "string", default: "State License #12345" }
+          - { label: "Service Area", name: "serviceArea", widget: "text", default: "Serving residential customers throughout the metro area" }
+
+  - name: "hero"
+    label: "Hero Section"
+    files:
+      - label: "Hero Content"
+        name: "hero"
+        file: "src/content/hero/hero.json"
+        fields:
+          - { label: "Headline", name: "headline", widget: "string", default: "Professional Residential Electrical Services" }
+          - { label: "Subheadline", name: "subheadline", widget: "text", default: "Licensed, Certified, and Guaranteed Quality Work" }
+          - { label: "CTA Button Text", name: "ctaText", widget: "string", default: "Get Free Quote" }
+          - { label: "Hero Image", name: "image", widget: "image", default: "/hero-electrician.svg" }
+
+  - name: "benefits"
+    label: "Value Proposition"
+    files:
+      - label: "Benefits"
+        name: "benefits"
+        file: "src/content/benefits/benefits.json"
+        fields:
+          - label: "Benefits List"
+            name: "benefits"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string", hint: "Emoji or icon identifier" }
+
+  - name: "credentials"
+    label: "Credentials"
+    files:
+      - label: "Credentials Content"
+        name: "credentials"
+        file: "src/content/credentials/credentials.json"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string", default: "Licensed & Certified Professionals" }
+          - { label: "Description", name: "description", widget: "text" }
+          - label: "Certifications"
+            name: "certifications"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "string" }
+
+  - name: "guarantee"
+    label: "Guarantee"
+    files:
+      - label: "Guarantee Content"
+        name: "guarantee"
+        file: "src/content/guarantee/guarantee.json"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string", default: "100% Satisfaction Guaranteed" }
+          - { label: "Description", name: "description", widget: "text" }
+          - label: "Terms"
+            name: "terms"
+            widget: "list"
+            field: { label: "Term", name: "term", widget: "string" }
